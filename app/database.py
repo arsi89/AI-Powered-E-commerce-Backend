@@ -5,7 +5,7 @@ from app.models.order import Order
 from app.models.workflow import Workflow, WorkflowExecution
 import os
 
-DATABASE_URL = os.getenv("MONGODB_URL", "mongodb+srv://b2bdb:4QmCDFd70Fkl185E@cluster0.fxrya.mongodb.net/?appName=Cluster0")
+DATABASE_URL = os.getenv("MONGODB_URL", "mongodb://localhost:27017")
 DATABASE_NAME = "ecommerce_db"
 
 async def init_db():
@@ -20,4 +20,5 @@ async def init_db():
     )
     
     print(f"✅ Connected to MongoDB: {DATABASE_NAME}")
+
     return database
